@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEEVO DIGITAL Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:'Roboto', sans-serif; line-height:1.6; color:#333; scroll-behavior:smooth;}
+a {text-decoration:none;}
+button {cursor:pointer;}
+
+/* Header / Hero */
+header {
+  background: linear-gradient(135deg,#0d6efd,#6610f2);
+  color:white;
+  padding:80px 20px;
+  text-align:center;
+}
+header h1 {font-size:3rem; margin-bottom:10px;}
+header p {font-size:1.2rem; margin-bottom:5px;}
+nav {margin-top:20px;}
+nav a {color:white; margin:0 15px; font-weight:700; transition:0.3s;}
+nav a:hover {color:#ffd700;}
+
+/* Sections */
+.section {padding:60px 20px; max-width:1200px; margin:auto;}
+.section h2 {text-align:center; font-size:2.2rem; margin-bottom:30px; position:relative;}
+.section h2::after {content:''; width:60px; height:3px; background:#0d6efd; display:block; margin:10px auto 0; border-radius:2px;}
+
+/* About */
+#about p {max-width:800px; margin:20px auto; text-align:center; font-size:1rem; line-height:1.8;}
+
+/* Services */
+.services {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; margin-top:40px;}
+.service-card {background:white; padding:25px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:center; transition:transform 0.3s, box-shadow 0.3s;}
+.service-card:hover {transform:translateY(-7px); box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+.service-card h3 {margin:15px 0;}
+.service-card p {color:#555; font-size:0.95rem;}
+
+/* Projects / Portfolio */
+.projects {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;}
+.project-card {background:white; border-radius:10px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s;}
+.project-card:hover {transform:translateY(-8px); box-shadow:0 6px 20px rgba(0,0,0,0.2);}
+.project-card-content {padding:15px;}
+.project-card h3 {margin:10px 0; font-size:1.2rem;}
+.project-card p {color:#555; font-size:0.9rem;}
+.project-card a {display:inline-block; margin-top:10px; padding:10px 18px; background:#0d6efd; color:white; border-radius:6px; font-weight:700; transition:0.3s;}
+.project-card a:hover {background:#084298;}
+
+/* CSS App Mockups */
+.mockup {
+  height:160px;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+  font-size:1rem;
+  position:relative;
+  box-shadow:inset 0 0 10px rgba(0,0,0,0.2);
+  margin-bottom:10px;
+}
+.mockup.todo {background:linear-gradient(135deg,#0d6efd,#0b5ed7);}
+.mockup.flyer {background:linear-gradient(135deg,#6610f2,#5f0ab3);}
+.mockup.calculator {background:linear-gradient(135deg,#198754,#146c43);}
+.mockup.logo {background:linear-gradient(135deg,#fd7e14,#e8590c);}
+.mockup.quote {background:linear-gradient(135deg,#6f42c1,#5a32a3);}
+.mockup.ai {background:linear-gradient(135deg,#0dcaf0,#31d2f2);}
+.mockup::before {
+  content:"";
+  position:absolute;
+  top:10px;
+  left:10px;
+  width:30px;
+  height:30px;
+  border-radius:5px;
+  background:rgba(255,255,255,0.5);
+}
+.mockup::after {
+  content:"";
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  width:50px;
+  height:10px;
+  border-radius:5px;
+  background:rgba(255,255,255,0.5);
+}
+
+/* Contact */
+#contact p {text-align:center; font-size:1rem; margin:10px 0;}
+#contact a {color:#0d6efd; font-weight:700;}
+
+/* Footer */
+footer {background:#222; color:white; text-align:center; padding:25px 20px; margin-top:40px;}
+footer a {color:#ffd700; text-decoration:none; font-weight:700;}
+footer a:hover {color:white;}
+
+/* Responsive */
+@media(max-width:768px){
+  header h1 {font-size:2.2rem;}
+  header p {font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LEEVO DIGITAL Agency</h1>
+  <p>Innovative Digital Solutions | Apps, Websites, Graphics</p>
+  <p>Email: leevosempire@gmail.com | WhatsApp: +26656637211 / +26662305551</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="section" id="about">
+  <h2>About Us</h2>
+  <p>LEEVO DIGITAL Agency delivers professional apps, websites, and creative solutions worldwide. We empower businesses and individuals with technology and design that elevates their presence and functionality.</p>
+</section>
+
+<section class="section" id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="service-card">
+      <h3>App Development</h3>
+      <p>Custom mobile and web applications built to meet your business needs.</p>
+    </div>
+    <div class="service-card">
+      <h3>Web Design & Development</h3>
+      <p>Responsive and modern websites designed to convert visitors into clients.</p>
+    </div>
+    <div class="service-card">
+      <h3>Graphic Design</h3>
+      <p>Professional logos, flyers, and branding materials to make your business stand out.</p>
+    </div>
+    <div class="service-card">
+      <h3>Freelancing Solutions</h3>
+      <p>Guidance for online work, digital products, and earning opportunities worldwide.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <h2>Our Projects</h2>
+  <div class="projects" id="projects-container">
+    <!-- Project cards inserted via JS -->
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p>We would love to hear about your project! Reach out via email, WhatsApp, or call us.</p>
+  <p>Email: <a href="mailto:leevosempire@gmail.com">leevosempire@gmail.com</a> | WhatsApp: 
+  <a href="https://wa.me/26656637211" target="_blank">+26656637211</a> / 
+  <a href="https://wa.me/26662305551" target="_blank">+26662305551</a></p>
+</section>
+
+<footer>
+  &copy; 2026 LEEVO DIGITAL Agency | <a href="https://www.facebook.com/share/" target="_blank">Facebook Page</a>
+</footer>
+
+<script>
+// Apps: hosted + upcoming with CSS mockup classes
+const projects = [
+  {name:"To-Do List App", description:"Organize tasks efficiently.", mockup:"todo", url:"https://yourgithubusername.github.io/todo-list/"},
+  {name:"Flyer Generator App", description:"Create professional flyers instantly.", mockup:"flyer", url:"https://yourgithubusername.github.io/flyer-generator/"},
+  {name:"Scientific Calculator App", description:"Advanced calculator for math and science.", mockup:"calculator", url:"https://yourgithubusername.github.io/scientific-calculator/"},
+  {name:"Logo Generator App", description:"Design logos effortlessly.", mockup:"logo", url:"https://yourgithubusername.github.io/logo-generator/"},
+  {name:"Quote Generator App", description:"Get inspirational quotes instantly.", mockup:"quote", url:"https://yourgithubusername.github.io/quote-generator/"},
+  {name:"Portfolio Website", description:"Showcasing all apps and services professionally.", mockup:"ai", url:"#"},
+  {name:"Logo Designer Pro", description:"Advanced logo design tool coming soon.", mockup:"ai", url:"#"},
+  {name:"AI Chat Assistant", description:"Interactive AI assistant demo coming soon.", mockup:"ai", url:"#"}
+];
+
+const container = document.getElementById("projects-container");
+projects.forEach(proj => {
+  const card = document.createElement("div");
+  card.className = "project-card";
+  card.innerHTML = `
+    <div class="mockup ${proj.mockup}">${proj.name}</div>
+    <div class="project-card-content">
+      <h3>${proj.name}</h3>
+      <p>${proj.description}</p>
+      <a href="${proj.url}" target="_blank">Open Project</a>
+    </div>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
