@@ -41,7 +41,7 @@ nav a:hover {color:#ffd700;}
 
 /* Projects / Portfolio */
 .projects {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;}
-.project-card {background:white; border-radius:10px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s;}
+.project-card {background:white; border-radius:10px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:transform 0.3s, box-shadow 0.3s; position:relative;}
 .project-card:hover {transform:translateY(-8px); box-shadow:0 6px 20px rgba(0,0,0,0.2);}
 .project-card-content {padding:15px;}
 .project-card h3 {margin:10px 0; font-size:1.2rem;}
@@ -68,26 +68,19 @@ nav a:hover {color:#ffd700;}
 .mockup.calculator {background:linear-gradient(135deg,#198754,#146c43);}
 .mockup.logo {background:linear-gradient(135deg,#fd7e14,#e8590c);}
 .mockup.quote {background:linear-gradient(135deg,#6f42c1,#5a32a3);}
+.mockup.kitchen {background:linear-gradient(135deg,#20c997,#198754);}
+.mockup.driving {background:linear-gradient(135deg,#0dcaf0,#31d2f2);}
 .mockup.ai {background:linear-gradient(135deg,#0dcaf0,#31d2f2);}
-.mockup::before {
-  content:"";
+.mockup.coming::after {
+  content:"Coming Soon";
   position:absolute;
-  top:10px;
-  left:10px;
-  width:30px;
-  height:30px;
-  border-radius:5px;
-  background:rgba(255,255,255,0.5);
-}
-.mockup::after {
-  content:"";
-  position:absolute;
-  bottom:10px;
-  right:10px;
-  width:50px;
-  height:10px;
-  border-radius:5px;
-  background:rgba(255,255,255,0.5);
+  bottom:5px;
+  right:5px;
+  background:rgba(0,0,0,0.7);
+  color:white;
+  font-size:0.75rem;
+  padding:2px 6px;
+  border-radius:3px;
 }
 
 /* Contact */
@@ -167,28 +160,35 @@ footer a:hover {color:white;}
 </footer>
 
 <script>
-// Apps: hosted + upcoming with CSS mockup classes
+// All shared projects with live and coming soon
 const projects = [
-  {name:"To-Do List App", description:"Organize tasks efficiently.", mockup:"todo", url:"https://yourgithubusername.github.io/todo-list/"},
-  {name:"Flyer Generator App", description:"Create professional flyers instantly.", mockup:"flyer", url:"https://yourgithubusername.github.io/flyer-generator/"},
-  {name:"Scientific Calculator App", description:"Advanced calculator for math and science.", mockup:"calculator", url:"https://yourgithubusername.github.io/scientific-calculator/"},
-  {name:"Logo Generator App", description:"Design logos effortlessly.", mockup:"logo", url:"https://yourgithubusername.github.io/logo-generator/"},
-  {name:"Quote Generator App", description:"Get inspirational quotes instantly.", mockup:"quote", url:"https://yourgithubusername.github.io/quote-generator/"},
-  {name:"Portfolio Website", description:"Showcasing all apps and services professionally.", mockup:"ai", url:"#"},
-  {name:"Logo Designer Pro", description:"Advanced logo design tool coming soon.", mockup:"ai", url:"#"},
-  {name:"AI Chat Assistant", description:"Interactive AI assistant demo coming soon.", mockup:"ai", url:"#"}
+  {name:"My To-Do List", description:"Organize tasks efficiently.", mockup:"todo", url:"https://nthatuoabernicaleaba-lab.github.io/My-to-do-list/", status:"live"},
+  {name:"Flyer Generator", description:"Create professional flyers instantly.", mockup:"flyer", url:"https://nthatuoabernicaleaba-lab.github.io/Flyer-generator-/", status:"live"},
+  {name:"Scientific Calculator", description:"Advanced calculator for math and science.", mockup:"calculator", url:"https://nthatuoabernicaleaba-lab.github.io/Scientific-calculator-/", status:"live"},
+  {name:"Logo Generator", description:"Design logos effortlessly.", mockup:"logo", url:"#", status:"coming"},
+  {name:"Quote Generator", description:"Get inspirational quotes instantly.", mockup:"quote", url:"https://nthatuoabernicaleaba-lab.github.io/Quote-generator-/", status:"live"},
+  {name:"Emily's Kitchen & Training", description:"Kitchen training and catering solutions.", mockup:"kitchen", url:"https://nthatuoabernicaleaba-lab.github.io/EMILY-S-Kitchen-and-training-/", status:"live"},
+  {name:"Connie Driving School", description:"Professional driving school demo.", mockup:"driving", url:"https://nthatuoabernicaleaba-lab.github.io/Connie-driving-school-/", status:"live"}
 ];
 
 const container = document.getElementById("projects-container");
 projects.forEach(proj => {
   const card = document.createElement("div");
   card.className = "project-card";
+
+  // Apply Coming Soon label visually if not live
+  const mockupClass = proj.status === "live" ? proj.mockup : proj.mockup + " coming";
+
+  const buttonText = proj.status === "live" ? "Open Project" : "Coming Soon";
+  const buttonLink = proj.status === "live" ? proj.url : "#";
+  const buttonTarget = proj.status === "live" ? '_blank' : '';
+
   card.innerHTML = `
-    <div class="mockup ${proj.mockup}">${proj.name}</div>
+    <div class="mockup ${mockupClass}">${proj.name}</div>
     <div class="project-card-content">
       <h3>${proj.name}</h3>
       <p>${proj.description}</p>
-      <a href="${proj.url}" target="_blank">Open Project</a>
+      <a href="${buttonLink}" ${buttonTarget ? 'target="'+buttonTarget+'"' : ''}>${buttonText}</a>
     </div>
   `;
   container.appendChild(card);
